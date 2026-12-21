@@ -5,9 +5,9 @@ export interface NavItem {
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
   { label: 'Home', to: '/' },
-  { label: 'About Us' },
-  { label: 'How It Works' },
-  { label: 'Pricing' },
+  { label: 'About Us', to: '/about' },
+  { label: 'How It Works', to: '/how-it-works' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'Terms of Use', to: '/terms' },
 ];
 
@@ -153,7 +153,7 @@ export const ABOUT_US_CONTENT = {
   mainHeading: 'ABOUT US',
   sectionHeading: 'WHO WE ARE',
   biography:
-    "\"I'm Jonathan Kogen, PhD. I am a New York State Licensed Psychologist. I've been in the private practice of psychotherapy for over 50 years. The major influences on my approach to psychotherapy have been Fritz Perls, John Pierakkos, Alexander Lowen, Milton Erickson, NLP and the behavioral therapies in general. This website is my creation.\"",
+    "I'm Jonathan Kogen, PhD. I am a New York State Licensed Psychologist. I've been in the private practice of psychotherapy for over 50 years. The major influences on my approach to psychotherapy have been Fritz Perls, John Pierakkos, Alexander Lowen, Milton Erickson, NLP and the behavioral therapies in general. This website is my creation.",
   portraitName: 'Jonathan Kogen, PhD',
   portraitSubtitle: 'New York State Licensed Psychologist',
   portraitPlaceholderNote: 'Portrait space reserved for client-supplied photograph.',
