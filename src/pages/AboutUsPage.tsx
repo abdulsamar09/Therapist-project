@@ -1,4 +1,5 @@
 import React from 'react';
+import logoImg from '../assets/therapy now logo.png';
 import { ABOUT_US_CONTENT } from '../data/siteContent';
 
 export const AboutUsPage: React.FC = () => {
@@ -93,27 +94,14 @@ export const AboutUsPage: React.FC = () => {
                 aria-hidden="true"
               />
 
-              {/* Framed Portrait Card */}
-              <div
-                className="relative z-10 aspect-[6/7] w-full rounded-2xl border border-[#D4D1C8] bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(23,43,58,0.12)]"
-                role="img"
-                aria-label="Portrait placeholder for Jonathan Kogen, PhD"
-              >
-                <div className="flex h-full w-full items-center justify-center rounded-xl bg-[#D7DCE1]">
-                  {/* Solid Minimalist Silhouette Avatar */}
-                  <svg
-                    viewBox="0 0 200 200"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-[58%] w-[58%]"
-                    aria-hidden="true"
-                  >
-                    <circle cx="100" cy="68" r="34" fill="#A5AEB6" />
-                    <path
-                      d="M36 164C40 128 66 108 100 108C134 108 160 128 164 164H36Z"
-                      fill="#A5AEB6"
-                    />
-                  </svg>
+              {/* Framed Logo Card */}
+              <div className="relative z-10 aspect-[6/7] w-full rounded-2xl border border-[#D4D1C8] bg-white p-1.5 shadow-[0_8px_24px_-12px_rgba(23,43,58,0.12)]">
+                <div className="flex h-full w-full items-center justify-center rounded-xl bg-[#172B3A] p-10 sm:p-12">
+                  <img
+                    src={logoImg}
+                    alt="Psychology101 logo"
+                    className="h-auto w-[78%] max-w-[230px] object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.28)] select-none"
+                  />
                 </div>
               </div>
             </div>
