@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Clock, LogOut, Send } from 'lucide-react';
+import { Clock, Play, Send, Square } from 'lucide-react';
 import { PRACTICE_ROOM_CONTENT } from '../../data/siteContent';
 import { Button } from '../ui/Button';
 
@@ -24,6 +24,7 @@ export const ChatInterface: React.FC = () => {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [replyIndex, setReplyIndex] = useState(0);
+  const [sessionActive, setSessionActive] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -33,7 +34,7 @@ export const ChatInterface: React.FC = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const trimmed = inputValue.trim();
-    if (!trimmed) return;
+    if (!trimmed || !sessionActive) return;
 
     const userMsg: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -74,15 +75,27 @@ export const ChatInterface: React.FC = () => {
             <span>{PRACTICE_ROOM_CONTENT.minutesRemainingLabel}</span>
           </div>
 
-          <Button
-            to="/dashboard"
-            variant="outline"
-            size="sm"
-            className="!border-white/30 !text-white hover:!bg-white/10 hover:!border-white"
-          >
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            <span>End Session</span>
-          </Button>
+          {!sessionActive ? (
+            <Button
+              variant="gold"
+              size="sm"
+              onClick={() => setSessionActive(true)}
+              className="!bg-[#D8C69E] !border-[#D8C69E] !text-[#172B3A] hover:!bg-[#E6D8B9]"
+            >
+              <Play className="h-4 w-4" aria-hidden="true" />
+              <span>Start Practice</span>
+            </Button>
+          ) : (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setSessionActive(false)}
+              className="!border-white/30 !text-white hover:!bg-white/10 hover:!border-white"
+            >
+              <Square className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>End Practice</span>
+            </Button>
+          )}
         </div>
       </div>
 
@@ -136,6 +149,7 @@ export const ChatInterface: React.FC = () => {
               id="practice-input"
               rows={2}
               value={inputValue}
+              disabled={!sessionActive}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -143,7 +157,7 @@ export const ChatInterface: React.FC = () => {
                   handleSubmit(e);
                 }
               }}
-              placeholder="Write what you would like to explore..."
+              placeholder={sessionActive ? "Write what you would like to explore..." : "Start a practice session to begin..."}
               className="w-full resize-none rounded-md border border-[#E7E6E1] bg-[#FAF9F6] px-4 py-3 text-sm sm:text-base text-[#252B30] placeholder:text-[#68747C]/70 focus:border-[#172B3A] focus:bg-white focus:outline-none"
             />
           </div>
@@ -152,7 +166,7 @@ export const ChatInterface: React.FC = () => {
             type="submit"
             variant="primary"
             size="lg"
-            disabled={!inputValue.trim()}
+            disabled={!inputValue.trim() || !sessionActive}
             className="sm:self-stretch"
           >
             <span>Send</span>
@@ -161,7 +175,7 @@ export const ChatInterface: React.FC = () => {
         </div>
 
         <p className="mt-3 text-xs text-[#68747C]">
-          {PRACTICE_ROOM_CONTENT.disclaimer}
+          {sessionActive ? PRACTICE_ROOM_CONTENT.disclaimer : 'Start Practice to begin this temporary, in-session conversation. Messages are not saved.'}
         </p>
       </form>
     </div>

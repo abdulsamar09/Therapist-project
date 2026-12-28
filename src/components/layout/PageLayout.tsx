@@ -9,6 +9,7 @@ interface PageLayoutProps {
 
 export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
   const { pathname } = useLocation();
+  const isDashboard = pathname.startsWith('/dashboard') || pathname.startsWith('/admin');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -22,11 +23,11 @@ export const PageLayout: React.FC<PageLayoutProps> = ({ children }) => {
       >
         Skip to main content
       </a>
-      <Header />
+      {!isDashboard && <Header />}
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <Footer />
+      {!isDashboard && <Footer />}
     </div>
   );
 };

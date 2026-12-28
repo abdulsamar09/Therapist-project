@@ -30,3 +30,18 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Psychology101 member dashboard UI
+
+The responsive member dashboard is available at `/dashboard` and includes:
+
+- `/dashboard` — Overview and sample account metrics
+- `/dashboard/practice` — Temporary AI Practice Room interface preview
+- `/dashboard/usage` — Minutes and usage summary
+- `/dashboard/buy-minutes` — 60- and 120-minute package cards
+- `/dashboard/history` — Illustrative purchase history table
+- `/dashboard/account` — Editable local profile form and password fields
+
+All member metrics and transaction rows are demonstration data. The dashboard is frontend-only: it does not connect to authentication, a payment gateway, account storage, or a live AI service. Practice messages remain in component memory only and are not persisted as chat history. The public website header and footer remain in place on public pages and are hidden inside the dashboard experience.
+
+Run `npm install` and `npm run dev` to preview locally. Run `npm run build` to validate and create a production build.

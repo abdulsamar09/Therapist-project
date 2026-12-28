@@ -13,6 +13,7 @@
 
   --font-serif: "DM Serif Display", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-poppins: "Poppins", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -42,4 +43,35 @@
     outline: 2px solid var(--color-navy);
     outline-offset: 2px;
   }
+}
+
+/* Psychology101 member & super admin dashboards: Poppins headings + Inter UI/body */
+.p101-shell {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+}
+.p101-shell h1,
+.p101-shell h2,
+.p101-shell h3,
+.p101-shell .font-editorial {
+  font-family: var(--font-poppins);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.p101-sidebar { box-shadow: 8px 0 28px rgba(23, 43, 58, .06); }
+.p101-shell button, .p101-shell a { -webkit-tap-highlight-color: transparent; }
+.p101-shell ::selection { background: #dce6d8; color: #172b3a; }
+
+@keyframes p101-wave {
+  0%, 100% { transform: scaleY(0.45); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.p101-wave-bar {
+  transform-origin: center;
+  animation: p101-wave 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p101-shell *, .p101-shell *::before, .p101-shell *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
