@@ -36,8 +36,8 @@ const PLACEHOLDERS = [
 
 function interpolatePreview(text: string): string {
   return text
-    .replace(/\{\{\s*user_name\s*\}\}/g, 'Ayesha Shah')
-    .replace(/\{\{\s*email\s*\}\}/g, 'ayesha@example.com')
+    .replace(/\{\{\s*user_name\s*\}\}/g, 'Emily Carter')
+    .replace(/\{\{\s*email\s*\}\}/g, 'emily.carter@example.com')
     .replace(/\{\{\s*package_name\s*\}\}/g, '120 Session Minutes')
     .replace(/\{\{\s*minutes\s*\}\}/g, '120')
     .replace(/\{\{\s*platform_url\s*\}\}/g, 'https://psychology101.com');
