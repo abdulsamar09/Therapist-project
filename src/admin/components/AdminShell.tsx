@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   BarChart3,
@@ -44,6 +44,42 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
   const [alertsOpen, setAlertsOpen] = useState(false);
   const [globalQuery, setGlobalQuery] = useState('');
   const navigate = useNavigate();
+
+  const searchRef = useRef<HTMLDivElement | null>(null);
+  const alertsRef = useRef<HTMLDivElement | null>(null);
+  const profileRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const handleOutside = (event: MouseEvent | TouchEvent) => {
+      const target = event.target as Node;
+      if (alertsOpen && alertsRef.current && !alertsRef.current.contains(target)) {
+        setAlertsOpen(false);
+      }
+      if (profileOpen && profileRef.current && !profileRef.current.contains(target)) {
+        setProfileOpen(false);
+      }
+      if (globalQuery && searchRef.current && !searchRef.current.contains(target)) {
+        setGlobalQuery('');
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setAlertsOpen(false);
+        setProfileOpen(false);
+        setGlobalQuery('');
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [alertsOpen, profileOpen, globalQuery]);
 
   const unreadAlertsCount = alerts.filter((a) => !a.acknowledged).length;
 
@@ -194,7 +230,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
             </button>
 
             {/* Global Search */}
-            <div className="relative w-full max-w-[380px]">
+            <div ref={searchRef} className="relative w-full max-w-[380px]">
               <Search
                 size={15}
                 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#68747C]"
@@ -208,7 +244,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
                 className="w-full rounded-lg border border-[#E5E1D7] bg-[#F3F1EB] py-2 pl-9 pr-3.5 text-[12.5px] text-[#172B3A] placeholder:text-[#788288] outline-none transition-colors focus:border-[#172B3A]/40 focus:bg-white"
               />
               {searchResults.length > 0 && (
-                <div className="absolute left-0 right-0 top-11 z-50 overflow-hidden rounded-xl border border-[#E5E1D7] bg-white py-1.5 shadow-[0_14px_34px_rgba(23,43,58,0.14)]">
+                <div className="fixed inset-x-3 top-[70px] z-50 max-h-[70vh] overflow-y-auto rounded-xl border border-[#E5E1D7] bg-white py-1.5 shadow-[0_18px_40px_rgba(23,43,58,0.18)] sm:absolute sm:inset-x-0 sm:top-11 sm:max-h-96">
                   {searchResults.map((res) => (
                     <button
                       key={res.id}
@@ -240,13 +276,14 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
             </span>
 
             {/* Notification Bell */}
-            <div className="relative">
+            <div ref={alertsRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
                   setAlertsOpen((v) => !v);
                   setProfileOpen(false);
                 }}
+                aria-expanded={alertsOpen}
                 aria-label="System notifications"
                 className="relative flex h-9 w-9 items-center justify-center rounded-full text-[#172B3A] hover:bg-[#EFECE4] cursor-pointer"
               >
@@ -259,7 +296,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
               </button>
 
               {alertsOpen && (
-                <div className="absolute right-0 top-11 z-50 w-80 overflow-hidden rounded-xl border border-[#E5E1D7] bg-white shadow-[0_14px_34px_rgba(23,43,58,0.14)]">
+                <div className="fixed inset-x-3 top-[70px] z-50 overflow-hidden rounded-xl border border-[#E5E1D7] bg-white shadow-[0_18px_40px_rgba(23,43,58,0.18)] sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-80">
                   <div className="flex items-center justify-between border-b border-[#EFECE4] bg-[#FAF8F2] px-4 py-2.5">
                     <span className="text-[12.5px] font-semibold text-[#172B3A]">System Alerts</span>
                     <NavLink
@@ -270,7 +307,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
                       View All
                     </NavLink>
                   </div>
-                  <div className="max-h-64 divide-y divide-[#F2EFE8] overflow-y-auto">
+                  <div className="max-h-72 divide-y divide-[#F2EFE8] overflow-y-auto">
                     {alerts.slice(0, 4).map((a) => (
                       <div key={a.id} className="px-4 py-2.5 text-[12px]">
                         <p className="font-medium text-[#172B3A]">{a.message}</p>
@@ -283,7 +320,7 @@ export const AdminShell: React.FC<{ children: React.ReactNode }> = ({ children }
             </div>
 
             {/* Super Admin Profile Dropdown */}
-            <div className="relative">
+            <div ref={profileRef} className="relative">
               <button
                 type="button"
                 onClick={() => {
